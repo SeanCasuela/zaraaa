@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#ffffff" />
+  <title>Product | ZARA Redesign</title>
+  <script>(function(){try{var s=(JSON.parse(localStorage.getItem('zara-redesign-v1'))||{}).settings||{};var t=s.theme||'system';if(t==='system')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';var d=document.documentElement;d.dataset.theme=t;if(s.motion==='reduce')d.dataset.motion='reduce';if(s.text==='large')d.dataset.text='large';}catch(e){}})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/site.css" />
+</head>
+<body data-page="product">
+  <main id="main" tabindex="-1">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb" style="padding-block:var(--s-1)"><ol id="crumbs"></ol></nav>
+
+      <div class="pdp">
+        <!-- Gallery: swipe on mobile (scroll-snap), stacked grid on desktop -->
+        <div class="pdp__gallery">
+          <div class="gallery" id="gallery" tabindex="0" role="region" aria-label="Product images. Swipe or use arrow keys to see more."></div>
+          <div class="gallery-meta" id="galleryMeta">
+            <div class="gallery-dots" id="galleryDots"></div>
+            <span class="gallery-count" id="galleryCount" aria-hidden="true"></span>
+          </div>
+        </div>
+
+        <div class="pdp__info">
+          <div style="display:flex;gap:var(--s-05)" id="pTags"></div>
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:var(--s-2)">
+            <h1 class="pdp__title" id="pTitle"></h1>
+            <button type="button" class="icon-btn card__wish" id="pWish" style="position:static" aria-pressed="false" aria-label="Save to wish list">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
+            </button>
+          </div>
+          <p class="pdp__price" id="pPrice"></p>
+
+          <div>
+            <p class="opt-label" id="colorLabel"><span>Colour</span><span class="muted" id="colorName"></span></p>
+            <div class="color-options" id="colorOpts" role="radiogroup" aria-labelledby="colorLabel" style="margin-top:var(--s-05)"></div>
+          </div>
+
+          <div class="size-group" id="sizeGroup">
+            <p class="opt-label" id="sizeLabel"><span>Size</span><span class="muted" id="sizeChosen" aria-live="polite"></span></p>
+            <div class="size-options" id="sizeOpts" role="radiogroup" aria-labelledby="sizeLabel" aria-describedby="sizeErr" style="margin-top:var(--s-1)"></div>
+            <p class="field-error" id="sizeErr" style="margin-top:var(--s-1)">Please select a size.</p>
+          </div>
+
+          <div class="ai-card fit-hint" id="fitHint"></div>
+
+          <div class="buybar">
+            <span class="buybar__price" id="barPrice" aria-hidden="true"></span>
+            <button type="button" class="btn btn--lg btn--primary-main" id="addBtn"><span>Add to bag</span></button>
+          </div>
+
+          <ul class="trust-list">
+            <li>✓ Free standard delivery over $50</li>
+            <li>✓ Free returns within 30 days</li>
+            <li>✓ Pick up in store in 2 hours</li>
+          </ul>
+
+          <div class="accordion">
+            <details open><summary>Description</summary><div><p id="pDesc"></p></div></details>
+            <details><summary>Fit &amp; size</summary><div><p id="pFitNote"></p><button type="button" class="text-link text-link--ai" data-open-fit>✦ Find my size</button></div></details>
+            <details><summary>Materials &amp; care</summary><div><p id="pMaterials"></p></div></details>
+            <details><summary>Delivery &amp; returns</summary><div><p>Standard 3–5 working days (free over $50), Express 1–2 days ($9.95), or free store pickup. Return within 30 days in store or by courier.</p></div></details>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Complete the look (AI) -->
+    <section class="section container" id="lookSection" aria-labelledby="lookTitle">
+      <div class="section-head">
+        <div><p class="eyebrow" style="margin-bottom:var(--s-05)"><span class="ai-badge">AI-curated</span></p><h2 id="lookTitle">Complete the look</h2></div>
+        <button type="button" class="text-link text-link--ai" id="whyLook">Why these?</button>
+      </div>
+      <div class="rail" id="lookRail"></div>
+    </section>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/pages.js"></script>
+</body>
+</html>

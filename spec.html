@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#ffffff" />
+  <title>Design spec | ZARA Redesign</title>
+  <script>(function(){try{var s=(JSON.parse(localStorage.getItem('zara-redesign-v1'))||{}).settings||{};var t=s.theme||'system';if(t==='system')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';var d=document.documentElement;d.dataset.theme=t;if(s.motion==='reduce')d.dataset.motion='reduce';if(s.text==='large')d.dataset.text='large';}catch(e){}})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/site.css" />
+  <style>
+    .doc { max-width: 960px; }
+    .doc section { padding-block: var(--s-5); border-bottom: 1px solid var(--c-border); }
+    .doc h2 { font-size: var(--fs-xl); margin-bottom: var(--s-2); }
+    .doc h3 { font-size: var(--fs-base); font-weight: 700; margin: var(--s-3) 0 var(--s-1); }
+    .doc p, .doc li { font-size: var(--fs-sm); color: var(--c-text-2); }
+    .doc ul.bullets { list-style: disc; padding-left: var(--s-3); display: grid; gap: var(--s-05); }
+    .doc ol.steps { list-style: decimal; padding-left: var(--s-3); display: grid; gap: var(--s-05); }
+    .doc table { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); }
+    .doc th, .doc td { text-align: left; padding: var(--s-1); border-bottom: 1px solid var(--c-border); vertical-align: top; }
+    .doc thead th { font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: 0.08em; color: var(--c-text-2); }
+    .doc code { font-size: 0.85em; background: var(--c-surface); padding: 1px 4px; }
+    .table-wrap { overflow-x: auto; }
+    .tree { font-family: ui-monospace, Consolas, monospace; font-size: var(--fs-sm); background: var(--c-surface); padding: var(--s-2); white-space: pre; overflow-x: auto; color: var(--c-text); }
+    .flow { display: flex; flex-wrap: wrap; gap: var(--s-05); align-items: center; font-size: var(--fs-sm); }
+    .flow span { border: 1px solid var(--c-border-ui); padding: var(--s-05) var(--s-1); }
+    .flow i { font-style: normal; color: var(--c-text-2); }
+    .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: var(--s-1); }
+    .sw { border: 1px solid var(--c-border); }
+    .sw div { height: 56px; }
+    .sw p { padding: var(--s-1); font-size: var(--fs-xs); }
+    .ratio-bar { display: flex; height: 32px; }
+    .ratio-bar div { display: grid; place-items: center; font-size: var(--fs-xs); font-weight: 700; }
+  </style>
+</head>
+<body data-page="spec">
+  <main id="main" tabindex="-1">
+    <div class="container doc">
+      <div class="page-head">
+        <p class="eyebrow">IT 114 · Midterm → Final</p>
+        <h1>Design spec</h1>
+        <p class="muted">How this build maps to each phase. Use alongside the Figma file. Open <button type="button" class="text-link" data-open-qa>Design QA overlays</button> to show the grid, touch targets and focus order on any screen.</p>
+      </div>
+
+      <section aria-labelledby="ia">
+        <h2 id="ia">1 · Information architecture</h2>
+        <p>Six departments came out of the card sort. They sit in the desktop header. On mobile they become chips on Shop. Primary navigation is five tabs (Home, Shop, Stylist, Bag, Account), within Miller's 7±2.</p>
+        <h3>Site map</h3>
+        <div class="tree">Home (index.html)
+├── Shop (shop.html) ─ Women · Men · Kids · Accessories · Beauty · Sale
+│   ├── Filter sheet ─ Category · Size · In my size · Colour · Price
+│   ├── Smart search (global, “/”) ─ natural language
+│   └── Product (product.html?id=)
+│       ├── Find my size (AI sheet)
+│       ├── Quick add / long-press menu
+│       └── Complete the look (AI)
+├── AI Stylist (stylist.html) ─ text + voice · “Why these?” · feedback
+├── Bag (bag.html)
+│   └── Checkout sheet ─ 1 Contact &amp; address · 2 Delivery · 3 Payment → Confirmation
+└── Account (account.html)
+    ├── Orders ─ tracker · returns
+    ├── Wish list
+    ├── My size (profile)
+    └── Settings ─ theme · text size · motion · AI &amp; privacy</div>
+
+        <h3>Task flows (primary + 2 critical)</h3>
+        <p><strong>Flow 1: Browse to purchase</strong></p>
+        <div class="flow"><span>Home</span><i>→</i><span>Shop · Women</span><i>→</i><span>Filter: size M</span><i>→</i><span>Product</span><i>→</i><span>Size (pre-selected)</span><i>→</i><span>Add to bag</span><i>→</i><span>Bag</span><i>→</i><span>Checkout sheet</span><i>→</i><span>Confirmation</span></div>
+        <p><strong>Flow 2: AI stylist to bag</strong></p>
+        <div class="flow"><span>Stylist tab</span><i>→</i><span>Voice or prompt chip</span><i>→</i><span>AI look + signals</span><i>→</i><span>Why these?</span><i>→</i><span>Add all to bag</span></div>
+        <p><strong>Flow 3: Size finder to order tracking</strong></p>
+        <div class="flow"><span>Product</span><i>→</i><span>Find my size</span><i>→</i><span>Size + confidence</span><i>→</i><span>Use size</span><i>→</i><span>Checkout</span><i>→</i><span>Track order</span><i>→</i><span>Account · Orders</span></div>
+
+        <h3>Cognitive-load decisions</h3>
+        <ul class="bullets">
+          <li><strong>Hick's Law:</strong> the hero has two actions. Departments are visible; size, colour and price wait behind one Filter button. Product details sit in collapsed accordions.</li>
+          <li><strong>Miller's Law:</strong> checkout is one sheet split into three numbered chunks with a ✓ per finished chunk, replacing a three-page flow.</li>
+          <li><strong>Recognition over recall:</strong> recent searches, the “Understood as” chips in search, and the saved size marked ✦ on every size picker.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="tokens">
+        <h2 id="tokens">2 · Design system</h2>
+        <p>Tokens live in <code>css/tokens.css</code> with the same names as the Figma variable collections (Color: Light / Dark modes · Space · Type). Components in <code>css/site.css</code> follow atomic order: atoms (button, chip, input, switch, tag) → molecules (search field, stepper, accordion, product card) → organisms (header, tab bar, filter sheet, checkout sheet).</p>
+        <h3>60 · 30 · 10</h3>
+        <div class="ratio-bar" aria-label="60% canvas, 30% surface, 10% call-to-action ink">
+          <div style="flex:60;background:var(--c-canvas);border:1px solid var(--c-border)">60 canvas</div>
+          <div style="flex:30;background:var(--c-surface)">30 surface</div>
+          <div style="flex:10;background:var(--c-cta);color:var(--c-on-cta)">10 CTA</div>
+        </div>
+        <p style="margin-top:var(--s-1)">Indigo is a status colour, used only to mark AI-generated content. It is never a decorative accent.</p>
+        <h3>Colour tokens (current mode)</h3>
+        <div class="swatches">
+          <div class="sw"><div style="background:var(--c-canvas)"></div><p><code>--c-canvas</code></p></div>
+          <div class="sw"><div style="background:var(--c-surface)"></div><p><code>--c-surface</code></p></div>
+          <div class="sw"><div style="background:var(--c-text)"></div><p><code>--c-text</code></p></div>
+          <div class="sw"><div style="background:var(--c-text-2)"></div><p><code>--c-text-2</code></p></div>
+          <div class="sw"><div style="background:var(--c-cta)"></div><p><code>--c-cta</code></p></div>
+          <div class="sw"><div style="background:var(--c-ai)"></div><p><code>--c-ai</code></p></div>
+          <div class="sw"><div style="background:var(--c-success)"></div><p><code>--c-success</code></p></div>
+          <div class="sw"><div style="background:var(--c-error)"></div><p><code>--c-error</code></p></div>
+          <div class="sw"><div style="background:var(--c-focus)"></div><p><code>--c-focus</code></p></div>
+        </div>
+        <p style="margin-top:var(--s-1)"><button type="button" class="btn btn--secondary" id="specTheme">Switch Light / Dark mode</button></p>
+        <h3>Spacing (8 pt)</h3>
+        <p><code>4</code> (icon gaps only) · <code>8</code> · <code>16</code> · <code>24</code> · <code>32</code> · <code>40</code> · <code>48</code> · <code>64</code> · <code>80</code> · <code>96</code></p>
+        <h3>Component states</h3>
+        <p>Buttons, chips, size options and switches have Default, Hover, Pressed (scale 0.96–0.98), Focus (3 px ring), Disabled and Loading states. Feedback animates in 120 ms; sheets in 280 ms with an ease-out curve. All motion is removed under “Reduce motion” or the OS setting.</p>
+      </section>
+
+      <section aria-labelledby="layout">
+        <h2 id="layout">3 · Layout &amp; responsive behaviour</h2>
+        <div class="table-wrap"><table>
+          <thead><tr><th scope="col">Breakpoint</th><th scope="col">Columns / gutter</th><th scope="col">Major shifts</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">0 – 599 (mobile)</th><td>4 col · 16 px</td><td>Bottom tab bar, 2-up product grid, swipe gallery, fixed Add to bag / Checkout bars in thumb zone, sheets slide up from the bottom</td></tr>
+            <tr><th scope="row">600 – 767</th><td>8 col · 24 px</td><td>3-up product grid, wider rails</td></tr>
+            <tr><th scope="row">768 – 1023 (tablet)</th><td>8 col · 24 px</td><td>Tab bar becomes header nav, sheets become centred dialogs, filters open as a side drawer</td></tr>
+            <tr><th scope="row">1024+ (desktop)</th><td>12 col · 32 px</td><td>4-up grid; product page 7 + 4 columns with sticky info; bag 8 + 4 with sticky summary; stylist 8 + 4</td></tr>
+          </tbody>
+        </table></div>
+        <p style="margin-top:var(--s-1)"><strong>Micro breakpoints:</strong> type scales smoothly with <code>clamp()</code>. Display text goes from 44 to 112 px, headings from 26 to 40 px. Body text stays at 16 px so inputs never trigger iOS zoom.</p>
+      </section>
+
+      <section aria-labelledby="accessibility">
+        <h2 id="accessibility">4 · Accessibility (WCAG 2.2 AA)</h2>
+        <h3>Live contrast audit</h3>
+        <p>Calculated from the live tokens in both modes every time this page loads.</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th scope="col">Pair</th><th scope="col">Needs</th><th scope="col">Light</th><th scope="col">Dark</th></tr></thead>
+          <tbody id="contrastBody"></tbody>
+        </table></div>
+
+        <h3>Meaning without colour</h3>
+        <ul class="bullets">
+          <li>Selected chips and sizes show a ✓ or filled state <em>and</em> <code>aria-pressed</code>/<code>aria-checked</code>.</li>
+          <li>Sold-out sizes are dashed, hatched, labelled “Sold out” and disabled.</li>
+          <li>Form errors show a ⚠ icon, a text message, a thicker border and <code>aria-invalid</code>, plus an error summary that links to each field.</li>
+          <li>Sale prices show the struck-through old price and screen-reader text “Was / Now”.</li>
+          <li>Order status uses text (“Shipped”) plus a ✓ on finished steps.</li>
+        </ul>
+
+        <h3>Keyboard &amp; screen reader map</h3>
+        <p>Tab order follows the visual order (turn on “Keyboard focus order map” in the QA overlays to number it live). Header on every page:</p>
+        <ol class="steps">
+          <li>Skip to main content</li>
+          <li>ZARA logo (home)</li>
+          <li>Department links: Women → Sale (desktop/tablet)</li>
+          <li>AI Stylist · Search · Theme · Account · Bag (with item count in its name)</li>
+          <li>Main content → footer. On mobile the tab bar comes last.</li>
+        </ol>
+        <p>Shortcuts: <kbd>/</kbd> opens search, <kbd>Shift</kbd>+<kbd>Q</kbd> opens the QA overlays, <kbd>Esc</kbd> closes any sheet and returns focus to the button that opened it. Size, colour and account tabs use arrow keys (WAI-ARIA radio group and tabs patterns).</p>
+        <h3>Screen-reader announcements (examples)</h3>
+        <div class="table-wrap"><table>
+          <thead><tr><th scope="col">Element</th><th scope="col">Announced as</th></tr></thead>
+          <tbody>
+            <tr><td>Bag icon</td><td>“Shopping bag, 2 items, link”</td></tr>
+            <tr><td>Heart on a card</td><td>“Save Oversized Wool Blazer to wish list, toggle button, not pressed”</td></tr>
+            <tr><td>Product image</td><td>“Model in a brown oversized wool blazer with dark shawl lapels, white T-shirt and light-wash jeans”</td></tr>
+            <tr><td>Hero image</td><td>Decorative (<code>alt=""</code>). The heading carries the message.</td></tr>
+            <tr><td>Size option</td><td>“XL, sold out, radio button, dimmed”</td></tr>
+            <tr><td>Add without size</td><td>“Please select a size.” (assertive live region)</td></tr>
+            <tr><td>Stylist reply</td><td>“Stylist replied: For the office: …”</td></tr>
+            <tr><td>Order tracker</td><td>“Delivery progress: Shipped, step 3 of 4”</td></tr>
+          </tbody>
+        </table></div>
+
+        <h3>Touch targets</h3>
+        <p>Every control is at least 44 × 44 px (buttons, chips, tab bar, steppers, size and colour options, toggles). Gallery dots and breadcrumb links meet the 24 × 24 px WCAG 2.5.8 minimum. Turn on “Touch target sizes” in the QA overlays to check any screen.</p>
+      </section>
+
+      <section aria-labelledby="privacy">
+        <h2 id="privacy">5 · Emerging HCI (Track A: AI in UX) &amp; ethics</h2>
+        <ul class="bullets">
+          <li><strong>Features:</strong> predictive “Picked for you” cards, conversational stylist (text + voice), natural-language search, AI size finder with a confidence score, and “Complete the look”.</li>
+          <li><strong>Transparency:</strong> every AI output carries the ✦ AI badge. “Why these?” lists the exact signals used. The AI label cannot be switched off.</li>
+          <li><strong>Bias mitigation:</strong> sizing uses measurements and garment cut only, never gender, age, ethnicity or photos. Ranking ignores margin. Low-confidence results say so.</li>
+          <li><strong>Privacy:</strong> everything runs and is stored in the browser. Voice is transcribed, not recorded. Chat history is opt-in. One button deletes all AI data.</li>
+          <li><strong>Cognitive load:</strong> the AI suggests and never auto-adds. Picks are capped at three pieces, and thumbs-down gives control back to the user.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="metrics">
+        <h2 id="metrics">6 · Usability metrics template</h2>
+        <p>Fill this from your own test sessions (at least 4 participants, Figma Mirror or a phone browser). Do not estimate the numbers.</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th scope="col">Metric</th><th scope="col">Midterm baseline</th><th scope="col">Final prototype</th><th scope="col">Delta</th><th scope="col">Change that caused it</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Task completion rate</th><td>—</td><td>—</td><td>—</td><td>One-sheet checkout</td></tr>
+            <tr><th scope="row">Average time on task (s)</th><td>—</td><td>—</td><td>—</td><td>Bottom tab bar, size pre-select</td></tr>
+            <tr><th scope="row">Mean SUS (target &gt; 78)</th><td>—</td><td>—</td><td>—</td><td>44 px targets in thumb zone</td></tr>
+            <tr><th scope="row">Errors per task</th><td>—</td><td>—</td><td>—</td><td>Inline validation + error summary</td></tr>
+            <tr><th scope="row">WCAG contrast issues</th><td>—</td><td>0 (see audit above)</td><td>—</td><td>Tokenised colour modes</td></tr>
+          </tbody>
+        </table></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/pages.js"></script>
+</body>
+</html>

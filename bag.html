@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#ffffff" />
+  <title>Shopping bag | ZARA Redesign</title>
+  <script>(function(){try{var s=(JSON.parse(localStorage.getItem('zara-redesign-v1'))||{}).settings||{};var t=s.theme||'system';if(t==='system')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';var d=document.documentElement;d.dataset.theme=t;if(s.motion==='reduce')d.dataset.motion='reduce';if(s.text==='large')d.dataset.text='large';}catch(e){}})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/site.css" />
+</head>
+<body data-page="bag">
+  <main id="main" tabindex="-1">
+    <div class="container page-head">
+      <h1>Shopping bag <span id="bagCountTitle" class="muted" style="font-size:0.6em"></span></h1>
+    </div>
+
+    <div class="container">
+      <div class="empty" id="bagEmpty" hidden>
+        <div class="empty__icon" aria-hidden="true">👜</div>
+        <h2>Your bag is empty</h2>
+        <p>Items you add will appear here. Your wish list is saved in Account.</p>
+        <div style="display:flex;gap:var(--s-1);flex-wrap:wrap;justify-content:center">
+          <a class="btn" href="shop.html">Start shopping</a>
+          <a class="btn btn--secondary" href="account.html#wishlist">Open wish list</a>
+        </div>
+      </div>
+
+      <div class="bag-layout" id="bagFull">
+        <section class="bag-layout__items" aria-labelledby="itemsTitle">
+          <h2 id="itemsTitle" class="sr-only">Items</h2>
+          <ul id="lines"></ul>
+        </section>
+
+        <aside class="bag-layout__summary" aria-labelledby="sumTitle">
+          <div class="summary">
+            <h2 id="sumTitle">Order summary</h2>
+            <div class="ship-meter">
+              <label for="shipMeter" id="shipMeterText"></label>
+              <progress id="shipMeter" max="50" value="0"></progress>
+            </div>
+            <div class="summary-row"><span>Subtotal</span><span id="sumSubtotal"></span></div>
+            <div class="summary-row"><span>Standard delivery</span><span id="sumShipping"></span></div>
+            <div class="summary-row"><span>Estimated tax (8%)</span><span id="sumTax"></span></div>
+            <div class="summary-row summary-row--total"><span>Total</span><span id="sumTotal"></span></div>
+            <button type="button" class="btn btn--block btn--lg" id="checkoutBtn" aria-haspopup="dialog" style="margin-top:var(--s-1)">Checkout</button>
+            <ul class="trust-list">
+              <li>✓ Free returns within 30 days</li>
+              <li>✓ Apple Pay, card or cash on delivery</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- Mobile/tablet sticky checkout (thumb zone) -->
+    <div class="checkout-bar" id="checkoutBar">
+      <button type="button" class="btn btn--block btn--lg" id="checkoutBtnBar" aria-haspopup="dialog">Checkout · <span data-total></span></button>
+    </div>
+
+    <section class="section container" aria-labelledby="bagRecentTitle">
+      <div class="section-head"><h2 id="bagRecentTitle">Recently viewed</h2></div>
+      <div class="rail" id="bagRecent"></div>
+    </section>
+  </main>
+
+  <!-- ONE-SHEET CHECKOUT · 3 chunks (Miller's Law) · inline validation -->
+  <dialog class="sheet" id="checkoutSheet" aria-labelledby="checkoutSheet-title">
+    <div class="sheet__panel">
+      <div class="sheet__grabber" aria-hidden="true"></div>
+      <div class="sheet__head">
+        <h2 id="checkoutSheet-title">Checkout</h2>
+        <button class="icon-btn" type="button" data-close aria-label="Close checkout">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <div class="sheet__body">
+        <form id="checkoutForm" novalidate>
+          <div class="error-summary" id="errorSummary" tabindex="-1" role="alert" hidden>
+            <h3 id="errorTitle"></h3>
+            <ul id="errorList"></ul>
+          </div>
+
+          <fieldset class="step" id="step1">
+            <legend class="step__legend"><span class="step__num"><span>1</span></span> Contact &amp; address</legend>
+            <div class="field">
+              <label for="coName">Full name</label>
+              <input class="input" id="coName" autocomplete="name" aria-describedby="coNameErr" required />
+              <p class="field-error" id="coNameErr"></p>
+            </div>
+            <div class="field">
+              <label for="coEmail">Email</label>
+              <input class="input" id="coEmail" type="email" autocomplete="email" aria-describedby="coEmailHint coEmailErr" required />
+              <p class="hint" id="coEmailHint">For your receipt and tracking link.</p>
+              <p class="field-error" id="coEmailErr"></p>
+            </div>
+            <div class="field">
+              <label for="coStreet">Street address</label>
+              <input class="input" id="coStreet" autocomplete="street-address" value="123 Main Street, Apt 4B" aria-describedby="coStreetErr" required />
+              <p class="field-error" id="coStreetErr"></p>
+            </div>
+            <div class="two-col">
+              <div class="field">
+                <label for="coCity">City</label>
+                <input class="input" id="coCity" autocomplete="address-level2" value="Manila" aria-describedby="coCityErr" required />
+                <p class="field-error" id="coCityErr"></p>
+              </div>
+              <div class="field">
+                <label for="coZip">Postcode</label>
+                <input class="input" id="coZip" autocomplete="postal-code" value="1000" aria-describedby="coZipErr" required />
+                <p class="field-error" id="coZipErr"></p>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="step" id="step2">
+            <legend class="step__legend"><span class="step__num"><span>2</span></span> Delivery</legend>
+            <label class="choice"><input type="radio" name="delivery" value="standard" checked /><span class="choice__main"><strong>Standard</strong><span>3–5 working days · free over $50</span></span><span class="choice__price" id="stdPrice">Free</span></label>
+            <label class="choice"><input type="radio" name="delivery" value="express" /><span class="choice__main"><strong>Express</strong><span>1–2 working days</span></span><span class="choice__price">$9.95</span></label>
+            <label class="choice"><input type="radio" name="delivery" value="pickup" /><span class="choice__main"><strong>Store pickup</strong><span>Ready in about 2 hours</span></span><span class="choice__price">Free</span></label>
+          </fieldset>
+
+          <fieldset class="step" id="step3">
+            <legend class="step__legend"><span class="step__num"><span>3</span></span> Payment</legend>
+            <label class="choice"><input type="radio" name="pay" value="applepay" /><span class="choice__main"><strong>Apple Pay</strong><span>Confirm with Face ID</span></span></label>
+            <label class="choice"><input type="radio" name="pay" value="card" checked /><span class="choice__main"><strong>Credit or debit card</strong><span>Visa, Mastercard, Amex</span></span></label>
+            <label class="choice"><input type="radio" name="pay" value="cod" /><span class="choice__main"><strong>Cash on delivery</strong><span>Pay the courier</span></span></label>
+
+            <div id="cardFields" style="margin-top:var(--s-2)">
+              <p class="demo-note" style="margin-bottom:var(--s-2)">Prototype only. No payment is processed. Do not enter real card details. <button type="button" class="text-link" id="fillDemo">Fill test card</button></p>
+              <div class="field">
+                <label for="coCard">Card number</label>
+                <input class="input" id="coCard" inputmode="numeric" autocomplete="off" placeholder="1234 5678 9012 3456" aria-describedby="coCardErr" required />
+                <p class="field-error" id="coCardErr"></p>
+              </div>
+              <div class="two-col">
+                <div class="field">
+                  <label for="coExp">Expiry (MM/YY)</label>
+                  <input class="input" id="coExp" inputmode="numeric" autocomplete="off" placeholder="MM/YY" aria-describedby="coExpErr" required />
+                  <p class="field-error" id="coExpErr"></p>
+                </div>
+                <div class="field">
+                  <label for="coCvc">Security code</label>
+                  <input class="input" id="coCvc" inputmode="numeric" autocomplete="off" placeholder="123" aria-describedby="coCvcErr" required />
+                  <p class="field-error" id="coCvcErr"></p>
+                </div>
+              </div>
+            </div>
+          </fieldset>
+        </form>
+
+        <div class="success" id="coSuccess" hidden>
+          <div class="success__check" aria-hidden="true">✓</div>
+          <h3 id="coSuccessTitle" tabindex="-1" style="font-size:var(--fs-xl)">Order confirmed</h3>
+          <p>Order <strong id="coOrderNo"></strong></p>
+          <p class="muted" id="coEta"></p>
+          <p class="muted" style="font-size:var(--fs-sm)">A receipt is on its way to your email.</p>
+          <div style="display:grid;gap:var(--s-1);width:100%">
+            <a class="btn btn--lg" href="account.html#orders">Track order</a>
+            <a class="btn btn--secondary btn--lg" href="shop.html">Continue shopping</a>
+          </div>
+        </div>
+      </div>
+      <div class="sheet__foot" id="coFoot" style="flex-direction:column;gap:var(--s-05)">
+        <p class="muted" style="font-size:var(--fs-xs)" id="coBreakdown"></p>
+        <button type="button" class="btn btn--block btn--lg" id="placeOrder"><span id="payBtnLabel">Pay</span>&nbsp;·&nbsp;<span id="coTotal"></span></button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="js/data.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/pages.js"></script>
+</body>
+</html>

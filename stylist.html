@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#ffffff" />
+  <title>AI Stylist | ZARA Redesign</title>
+  <script>(function(){try{var s=(JSON.parse(localStorage.getItem('zara-redesign-v1'))||{}).settings||{};var t=s.theme||'system';if(t==='system')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';var d=document.documentElement;d.dataset.theme=t;if(s.motion==='reduce')d.dataset.motion='reduce';if(s.text==='large')d.dataset.text='large';}catch(e){}})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/site.css" />
+</head>
+<body data-page="stylist">
+  <main id="main" tabindex="-1">
+    <div class="container page-head">
+      <p><span class="ai-badge">AI feature · answers are generated</span></p>
+      <h1>AI Stylist</h1>
+      <p class="muted" id="personalNote" style="font-size:var(--fs-sm)"></p>
+    </div>
+
+    <div class="container stylist">
+      <section class="stylist__chat" aria-labelledby="chatTitle">
+        <h2 id="chatTitle" class="sr-only">Conversation</h2>
+
+        <div id="starter" class="ai-card">
+          <p><strong>Tell me the occasion, colour or budget.</strong> I'll build a look from the current collection and show you why I picked each piece.</p>
+          <div class="chip-row" style="flex-wrap:wrap">
+            <button type="button" class="chip chip--ai" data-prompt="Smart office look under $150">Office look under $150</button>
+            <button type="button" class="chip chip--ai" data-prompt="Minimal black dinner outfit">Black dinner outfit</button>
+            <button type="button" class="chip chip--ai" data-prompt="Layers for cold weather">Cold-weather layers</button>
+            <button type="button" class="chip chip--ai" data-prompt="Casual weekend look for warm weather">Warm weekend</button>
+          </div>
+        </div>
+
+        <div class="feed" id="feed" aria-live="off"></div>
+
+        <form class="composer" id="askForm">
+          <label for="askInput" class="sr-only">Message the AI stylist</label>
+          <input class="input" id="askInput" autocomplete="off" placeholder="e.g. Blazer and trousers under $150" enterkeyhint="send" />
+          <button type="button" class="icon-btn mic-btn" id="micBtn" aria-pressed="false" aria-label="Voice input" aria-describedby="micStatus">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+          </button>
+          <button type="submit" class="btn" aria-label="Send message">Send</button>
+        </form>
+        <p class="listening" id="micStatus" role="status" hidden></p>
+        <div class="chip-row" id="promptChips" aria-label="Quick follow-ups">
+          <button type="button" class="chip" data-prompt="Something under $100">Under $100</button>
+          <button type="button" class="chip" data-prompt="Same look in black">In black</button>
+          <button type="button" class="chip" data-prompt="Men's office look">For men</button>
+          <button type="button" class="chip" data-prompt="Show me a dress for dinner">A dress instead</button>
+        </div>
+      </section>
+
+      <aside class="stylist__aside" aria-labelledby="howTitle">
+        <div class="aside-card">
+          <h2 id="howTitle">How the stylist works</h2>
+          <ul>
+            <li><strong>Labelled:</strong> every answer is marked as AI-generated. Prices and stock come from the catalogue, not the AI.</li>
+            <li><strong>Explained:</strong> “Why these?” lists the signals I used.</li>
+            <li><strong>Private:</strong> runs in this browser. Voice audio is not stored. Chat history is off unless you turn it on.</li>
+            <li><strong>Your call:</strong> thumbs-down hides those pieces and tries again.</li>
+          </ul>
+          <div style="display:flex;gap:var(--s-1);flex-wrap:wrap">
+            <button type="button" class="btn btn--secondary" data-open-explain>AI &amp; privacy</button>
+            <button type="button" class="btn btn--ghost" id="clearChat">Clear conversation</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/pages.js"></script>
+</body>
+</html>

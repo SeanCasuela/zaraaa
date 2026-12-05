@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#ffffff" />
+  <title>Account | ZARA Redesign</title>
+  <script>(function(){try{var s=(JSON.parse(localStorage.getItem('zara-redesign-v1'))||{}).settings||{};var t=s.theme||'system';if(t==='system')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';var d=document.documentElement;d.dataset.theme=t;if(s.motion==='reduce')d.dataset.motion='reduce';if(s.text==='large')d.dataset.text='large';}catch(e){}})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/site.css" />
+</head>
+<body data-page="account">
+  <main id="main" tabindex="-1">
+    <div class="container" style="max-width:960px">
+      <div class="account-head">
+        <div class="avatar" id="avatar" aria-hidden="true"></div>
+        <div>
+          <h1 id="accName" style="font-size:var(--fs-xl)"></h1>
+          <p class="muted" id="accMeta" style="font-size:var(--fs-sm)"></p>
+        </div>
+      </div>
+
+      <!-- iOS segmented control = ARIA tabs -->
+      <div class="segmented" role="tablist" aria-label="Account sections">
+        <button type="button" role="tab" id="tab-orders" data-tab="orders" aria-controls="panel-orders" aria-selected="true">Orders</button>
+        <button type="button" role="tab" id="tab-wishlist" data-tab="wishlist" aria-controls="panel-wishlist" aria-selected="false" tabindex="-1">Wish list</button>
+        <button type="button" role="tab" id="tab-profile" data-tab="profile" aria-controls="panel-profile" aria-selected="false" tabindex="-1">My size</button>
+        <button type="button" role="tab" id="tab-settings" data-tab="settings" aria-controls="panel-settings" aria-selected="false" tabindex="-1">Settings</button>
+      </div>
+
+      <section role="tabpanel" id="panel-orders" aria-labelledby="tab-orders" tabindex="0">
+        <div id="orders"></div>
+      </section>
+
+      <section role="tabpanel" id="panel-wishlist" aria-labelledby="tab-wishlist" tabindex="0" hidden>
+        <div class="product-grid" id="wishGrid"></div>
+      </section>
+
+      <section role="tabpanel" id="panel-profile" aria-labelledby="tab-profile" tabindex="0" hidden>
+        <div class="panel-card">
+          <div class="ai-card__head"><h2 style="font-size:var(--fs-lg)">Size profile</h2><span class="ai-badge">Used by AI size finder</span></div>
+          <p class="muted" style="font-size:var(--fs-sm)">Stored only on this device. Used to pre-select your size and filter by “in stock in my size”.</p>
+          <form id="profileForm" novalidate>
+            <div class="two-col">
+              <div class="field"><label for="pfH">Height (cm)</label><input class="input" id="pfH" name="h" type="number" inputmode="numeric" min="120" max="220" /></div>
+              <div class="field"><label for="pfW">Weight (kg)</label><input class="input" id="pfW" name="w" type="number" inputmode="numeric" min="30" max="200" /></div>
+            </div>
+            <div class="field">
+              <label for="pfFit">Preferred fit</label>
+              <select class="select" id="pfFit" name="fit">
+                <option value="tailored">Close / tailored</option>
+                <option value="regular">True to size</option>
+                <option value="relaxed">Relaxed / oversized</option>
+              </select>
+            </div>
+            <div class="ai-card fit-result" id="profileResult" aria-live="polite"></div>
+            <div style="display:flex;gap:var(--s-1);flex-wrap:wrap;margin-top:var(--s-2)">
+              <button type="submit" class="btn">Save profile</button>
+              <button type="button" class="btn btn--ghost" id="deleteProfile">Delete size profile</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <section role="tabpanel" id="panel-settings" aria-labelledby="tab-settings" tabindex="0" hidden>
+        <div class="settings-group">
+          <h3>Appearance</h3>
+          <div class="toggle-row">
+            <span class="toggle-row__text"><strong id="themeL">Theme</strong><span>Matches the Light / Dark variable modes</span></span>
+            <div class="seg-inline" role="radiogroup" aria-labelledby="themeL">
+              <label><input type="radio" name="theme" value="light" /><span>Light</span></label>
+              <label><input type="radio" name="theme" value="dark" /><span>Dark</span></label>
+              <label><input type="radio" name="theme" value="system" /><span>Auto</span></label>
+            </div>
+          </div>
+          <div class="toggle-row">
+            <span class="toggle-row__text"><strong id="textL">Larger text</strong><span>Increases all text by 12.5%</span></span>
+            <button type="button" class="switch" role="switch" aria-checked="false" aria-labelledby="textL" data-setting="text"></button>
+          </div>
+          <div class="toggle-row">
+            <span class="toggle-row__text"><strong id="motionL">Reduce motion</strong><span>Turns off slide and zoom animations</span></span>
+            <button type="button" class="switch" role="switch" aria-checked="false" aria-labelledby="motionL" data-setting="motion"></button>
+          </div>
+        </div>
+
+        <div class="settings-group" id="privacy">
+          <h3>AI &amp; privacy</h3>
+          <div class="toggle-row">
+            <span class="toggle-row__text"><strong id="aiL">Personalised picks</strong><span>Use my size profile and recently viewed items</span></span>
+            <button type="button" class="switch" role="switch" aria-checked="true" aria-labelledby="aiL" data-setting="aiPersonal"></button>
+          </div>
+          <div class="toggle-row">
+            <span class="toggle-row__text"><strong id="voiceL">Voice input</strong><span>Show the microphone in the stylist. Audio is never stored.</span></span>
+            <button type="button" class="switch" role="switch" aria-checked="true" aria-labelledby="voiceL" data-setting="voice"></button>
+          </div>
+          <div class="toggle-row">
+            <span class="toggle-row__text"><strong id="chatL">Keep stylist history</strong><span>Off by default. Saves your last 10 prompts on this device.</span></span>
+            <button type="button" class="switch" role="switch" aria-checked="false" aria-labelledby="chatL" data-setting="saveChat"></button>
+          </div>
+          <div class="toggle-row">
+            <span class="toggle-row__text"><strong>AI labels</strong><span>Always on. AI-generated content is always marked ✦.</span></span>
+            <span class="status-pill status-pill--ok">✓ Always on</span>
+          </div>
+          <div style="display:flex;gap:var(--s-1);flex-wrap:wrap;padding-block:var(--s-2)">
+            <button type="button" class="btn btn--secondary" id="deleteAI" aria-haspopup="dialog">Delete my AI data</button>
+            <button type="button" class="btn btn--ghost" data-open-explain>How our AI works</button>
+          </div>
+        </div>
+
+        <div class="settings-group">
+          <h3>Prototype</h3>
+          <div style="display:flex;gap:var(--s-1);flex-wrap:wrap;padding-block:var(--s-2)">
+            <button type="button" class="btn btn--secondary" data-open-qa>Design QA overlays</button>
+            <button type="button" class="btn btn--ghost" id="resetDemo">Reset demo data</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <dialog class="sheet" id="confirmSheet" aria-labelledby="confirmSheet-title" aria-describedby="confirmDesc">
+    <div class="sheet__panel">
+      <div class="sheet__grabber" aria-hidden="true"></div>
+      <div class="sheet__head"><h2 id="confirmSheet-title">Delete AI data?</h2>
+        <button class="icon-btn" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+      <div class="sheet__body"><p id="confirmDesc">This removes your size profile, recently viewed items, searches and stylist history from this device. Orders and your wish list stay. This can't be undone.</p></div>
+      <div class="sheet__foot">
+        <button type="button" class="btn btn--secondary" data-close autofocus>Keep data</button>
+        <button type="button" class="btn" id="confirmDelete" style="--btn-bg:var(--c-error);--btn-bd:var(--c-error);--btn-fg:var(--c-canvas)">Delete</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="js/data.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/pages.js"></script>
+</body>
+</html>
